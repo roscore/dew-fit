@@ -1,0 +1,9 @@
+[build]
+public_url = "/dew-fit/"
+locked = true
+pattern_script = ""
+
+[[hooks]]
+stage = "post_build"
+command = "python"
+command_arguments = ["tools/release_assets.py"]

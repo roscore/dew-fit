@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAB5nZwAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==">
+<title>dew-fit · 오늘 밤 우리 집 창문에 물 맺힐까?</title>
+<link data-trunk rel="css" href="style.css">
+<link data-trunk rel="rust" data-wasm-opt="0" data-bindgen-target="web">
+<script data-trunk src="boot.js" type="module"></script>
+</head>
+<body>
+<main>
+<header><div><span class="mark">◈</span> <b>dew-fit</b> <small>겨울 결로 실험실</small></div><button id="share">링크 공유</button></header>
+<div class="layout">
+<section class="panel controls" aria-labelledby="setup-title">
+<h2 id="setup-title">01 <span>우리 집 조건</span></h2>
+<div class="fields">
+<label>실내 온도 °C<input id="inside" type="number" min="0" max="50" step="0.1" value="20"></label>
+<label>실내 습도 %<input id="rh" type="number" min="0" max="100" step="0.1" value="50"></label>
+<label>바깥 날씨<select id="preset"><option value="-1.9">서울 1월 평균</option><option value="-12" selected>한파 −12°C</option><option value="custom">직접 입력</option></select></label>
+<label>바깥 온도 °C<input id="outside" type="number" min="-50" max="50" step="0.1" value="-12"></label>
+<label>창 종류<select id="glass"><option>단창</option><option>이중창</option><option selected>복층유리</option><option>로이 복층</option><option>삼중유리</option></select></label>
+<label>창틀<select id="frame"><option>알루미늄</option><option selected>PVC</option></select></label>
+<label>벽 단열<select id="wall"><option>없음</option><option selected>보통</option><option>좋음</option></select></label>
+<label class="check"><input id="corner" type="checkbox" checked> 외벽 모서리</label>
+</div>
+<div class="setup-actions"><button id="pin" aria-pressed="false">A 고정</button><button id="sources" popovertarget="references">U값·출처</button></div>
+</section>
+<section class="panel display" aria-labelledby="room-title">
+<div class="scene-head"><h2 id="room-title">02 <span>내 방 표면</span></h2><span id="mode">3D</span></div>
+<div id="stage"><canvas id="room" width="736" height="400" aria-label="방의 표면온도 지도"></canvas><div id="flat" hidden></div><output id="tip" hidden></output><div class="temp-key">차가움 <i></i> 따뜻함</div></div>
+<div class="scene-tools" aria-label="시점과 줌"><button data-view="0" aria-pressed="true">원근</button><button data-view="1" aria-pressed="false">창 정면</button><button data-view="2" aria-pressed="false">모서리</button><button data-view="3" aria-label="축소">−</button><button data-view="4" aria-label="확대">+</button></div>
+</section>
+<section class="panel results" aria-labelledby="verdict">
+<div class="verdict" id="status" data-level="near" aria-live="polite"><h1 id="verdict">오늘 밤, 물이 맺힐까요?</h1><p id="reason">계산기를 불러오는 중…</p><strong id="fix"></strong><p id="limits"></p></div>
+<div class="metrics"><h2>03 <span>부위별 수치</span></h2><table><thead><tr><th scope="col">부위</th><th scope="col">표면 °C</th><th scope="col">표면 RH</th><th scope="col">여유 °C</th><th scope="col" id="a-head" hidden>A / Δ°C</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="sweep"><div class="sweep-title"><h2>04 <span>바깥 기온 스윕</span></h2><button id="csv">CSV ↓</button></div><div id="graph"></div><p id="onset"></p></div>
+</section>
+</div>
+<footer>정상상태 추정치 · 진단/시공 판단 아님 <span>· 입력은 브라우저에만</span></footer>
+</main>
+<div id="references" popover><button popovertarget="references" popovertargetaction="hide">닫기</button><h2>열관류율 U · 대표값 (W/m²K)</h2><table><tbody><tr><th>유리 중앙</th><td>단창 5.7 · 이중창 2.3 · 복층 2.8 · 로이 복층 1.1 · 삼중 0.7</td></tr><tr><th>창틀</th><td>알루미늄 4.5 · PVC 1.4 (가정)</td></tr><tr><th>벽</th><td>없음 1.8 · 보통 0.55 · 좋음 0.23 (가정)</td></tr></tbody></table><p>AGC Clear Float, Historic England의 Secondary Glazing 지침(이중창 참고), Pilkington Optitherm, GGF Triple Glazing Guidance의 예시를 바탕으로 둥글린 값입니다. 제품의 인증값이 아닙니다.</p><p>서울 1월 −1.9°C: 기상청 1991–2020 평년값(108). 곰팡이 지표: ISO 13788 표면 RH·fRsi 개념. 자세한 가정은 README를 참고하세요.</p></div>
+</body></html>

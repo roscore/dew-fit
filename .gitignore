@@ -1,0 +1,6 @@
+/Cargo.lock
+/target/
+/dist/
+/.local/
+CLAUDE.md
+TASK*.md
